@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shano-jaan-ki-jawani.github.io/Urdu-Blog/sitemap.xml
