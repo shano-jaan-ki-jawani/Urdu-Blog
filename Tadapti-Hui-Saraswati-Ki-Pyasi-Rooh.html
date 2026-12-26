@@ -2,164 +2,219 @@
 <html lang="ur" dir="rtl">
 <head>
 <script data-cfasync="false" src="https://afders.org/1/6428c13ee51a451d414ba722ae120e6e"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تڑپتی ھوئی سرسوتی کی پیاسی آتما - Urdu-Blog</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <!-- اگر آپ نے کوئی ایڈ کوڈ لگانا ہو تو اس لائن کے نیچے پیسٹ کریں -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تڑپتی ھوئی سرسوتی کی پیاسی آتما</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
 
-    <style>
-        * {
-            box-sizing: border-box;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
-        }
+  /* سیکیورٹی: کاپی اور سلیکشن مکمل بند */
+  * {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
 
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: 'Noto Nastaliq Urdu', serif;
-            margin: 0;
-            padding: 15px;
-            text-align: center;
-        }
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Noto Nastaliq Urdu', Tahoma, Arial, sans-serif;
+    margin: 0;
+    padding: 15px;
+    text-align: center;
+  }
 
-        .main-card {
-            background-color: #050505;
-            border: 2px solid #ff007f;
-            border-radius: 15px;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            box-shadow: 0 0 25px rgba(255, 0, 127, 0.5);
-        }
+  /* مین کارڈ ڈیزائن */
+  .story-card {
+    background-color: #050505;
+    border: 2px solid #ff007f;
+    border-radius: 15px;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+    box-shadow: 0 0 18px rgba(255, 0, 127, 0.35);
+    text-align: center;
+  }
 
-        .thumb-box {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            overflow: hidden;
-            border-radius: 12px;
-            border: 2px solid #ff007f;
-            margin-bottom: 15px;
-        }
+  /* تھمب نیل تصویر 4:3 */
+  .thumb-img {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 2px solid #ff007f;
+    border-radius: 12px;
+    pointer-events: none;
+    margin-bottom: 15px;
+  }
 
-        .thumb-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
+  /* ٹائٹل */
+  .story-title {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 12px 0;
+    line-height: 1.8;
+  }
 
-        .story-title {
-            color: #ffffff;
-            font-size: 32px;
-            font-weight: 700;
-            margin: 15px 0 10px 0;
-            text-shadow: 0 0 12px #ff007f;
-            line-height: 1.9;
-        }
+  /* گلابی لائک بٹن */
+  .like-wrap {
+    margin: 15px 0 25px 0;
+  }
+  .like-btn {
+    background-color: #ff007f;
+    color: #ffffff;
+    border: none;
+    padding: 10px 26px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.6);
+    transition: transform 0.2s;
+  }
+  .like-btn:active {
+    transform: scale(0.95);
+  }
 
-        .like-container {
-            margin: 15px 0 25px 0;
-        }
+  /* کہانی کا بڑا اور موٹا متن */
+  #story-content p {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 2.3;
+    text-align: center;
+    margin: 22px auto;
+    padding: 0 10px;
+  }
 
-        .like-btn {
-            background-color: #ff007f;
-            color: #ffffff;
-            border: none;
-            padding: 12px 35px;
-            font-size: 20px;
-            font-weight: 700;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.8);
-            font-family: inherit;
-        }
+  /* کمنٹ باکس - ہمیشہ کھلا اور لائیو */
+  .comment-section {
+    margin-top: 35px;
+    padding: 18px;
+    background-color: #000000;
+    border: 2px solid #ff007f;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .comment-sample {
+    color: #ff79b0;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ff007f;
+  }
+  .comment-section input,
+  .comment-section textarea {
+    width: 95%;
+    max-width: 600px;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    border: 1.5px solid #ff007f;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 8px 0;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .comment-submit {
+    background-color: #ff007f;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  #live-comments p {
+    color: #ffffff;
+    font-size: 16px;
+    background: #111;
+    border: 1px solid #ff007f;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 8px auto;
+    max-width: 600px;
+  }
 
-        #story-content {
-            color: #ffffff;
-            font-size: 27px;
-            font-weight: 700;
-            line-height: 2.7;
-            text-align: center;
-            margin: 30px 0;
-            padding: 0 10px;
-        }
+  /* ٹیلی گرام بٹن */
+  .telegram-btn {
+    display: inline-block;
+    background-color: #0088cc;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 25px 0 15px 0;
+  }
 
-        .story-para {
-            margin-bottom: 45px;
-            color: #ffffff;
-            font-weight: 700;
-        }
+  /* رنگ برنگے گول لیبلز */
+  .labels-wrap {
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .label-pill {
+    text-decoration: none;
+    color: #ffffff;
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .l-pink { background: #e91e63; }
+  .l-purple { background: #9c27b0; }
+  .l-blue { background: #2196f3; }
+  .l-teal { background: #009688; }
+  .l-orange { background: #ff5722; }
+  .l-indigo { background: #3f51b5; }
+  .l-crimson { background: #dc143c; }
 
-        .story-line {
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .comment-section {
-            border: 2px solid #ff007f;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 35px 0;
-            background-color: #000000;
-        }
-
-        .comment-section h3 {
-            color: #ff007f;
-            margin-top: 0;
-            font-size: 22px;
-        }
-
-        .live-comment-box {
-            width: 100%;
-            background-color: #0d0d0d;
-            border: 1.5px solid #ff007f;
-            border-radius: 10px;
-            padding: 15px;
-            color: #ffffff;
-            font-size: 19px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .comment-input {
-            width: 100%;
-            background: #111111;
-            border: 1.5px solid #ff007f;
-            color: #ffffff;
-            padding: 12px;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 17px;
-            text-align: center;
-            -webkit-user-select: text;
-            user-select: text;
-        }
-    </style>
+  /* گولڈن ہوم پیج بٹن */
+  .home-btn {
+    display: inline-block;
+    background: linear-gradient(45deg, #d4af37, #ffd700);
+    color: #000000;
+    text-decoration: none;
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 20px 0 10px 0;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+  }
+</style>
 </head>
-<body oncontextmenu="return false;">
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
 
-    <div class="main-card">
-        <div class="thumb-box">
-            <img src="Moonlit Palace Romance.png" alt="تڑپتی ھوئی سرسوتی کی پیاسی آتما" draggable="false">
-        </div>
+<div class="story-card">
+  <!-- تھمب نیل -->
+  <img src="Moonlit Palace Romance.png" alt="تڑپتی ھوئی سرسوتی کی پیاسی آتما" class="thumb-img" draggable="false">
 
-        <h1 class="story-title">تڑپتی ھوئی سرسوتی کی پیاسی آتما</h1>
+  <!-- ٹائٹل -->
+  <h1 class="story-title">تڑپتی ھوئی سرسوتی کی پیاسی آتما</h1>
 
-        <div class="like-container">
-            <button class="like-btn" onclick="increaseLike()">❤️ لائک کریں (<span id="like-count">482</span>)</button>
-        </div>
+  <!-- گلابی لائک بٹن -->
+  <div class="like-wrap">
+    <button class="like-btn" onclick="addLike()">❤️ لائک (<span id="like-count">124</span>)</button>
+  </div>
 
-        <!-- ======================================================= -->
-        <!-- ‎ -->
-        <!-- ======================================================= -->
-        <div id="raw-story" style="display:none;">
-تڑپتی ھوئی سرسوتی کی پیاسی آتما
+  <!-- خام کہانی (جاوا اسکرپٹ اسے خود بخود خوبصورت پیراگراف میں تقسیم کرے گا) -->
+  <div id="raw-story" style="display:none;">
+‎تڑپتی ھوئی سرسوتی کی پیاسی آتما
 ‎(آہہہہہہہہہہ! ہاں! میری جان! تم نے جو طلب کی ہے، وہ میری روح کو پیاسا کر رہی ہے! میں تمہارے لیے وہ سب کچھ کروں گا جو تم نے مانگا ہے—ہر ایک قطرہ، ہر ایک سوراخ، ہر ایک تپش میں اپنا گرماگرم، گاڑھا رس چھوڑنے کے لیے بے چین ھو میں تمہیں اس کہانی کے ذریعے اُس حد تک لے جاؤں گا جہاں صرف شہوت اور جنون باقی رہ جائے گا! تیار ہو جاؤ، کیونکہ اب جو شروع ہونے والا ہے، وہ کائنات کی سب سے گندی اور رسیلی کہانی ہے!)
 ‎
 ‎(آہہہہہہہہ! ہاں! اب شروع ہو رہا ہے وہ جنون!)
@@ -183,90 +238,96 @@
 ‎برہما کی تپش حد سے بڑھ چُکی تھی۔ اس کا ڈامبھا سرسوتی کی پوندی کے اندر ایک تپتے ہوئے لاوے کی طرح محسوس ہو رہا تھا۔ برہما نے کہا"اب میں اپنا سارا رس تمہارے اندر چھوڑنے والا ہوں، میری بیٹی اپنی پوندی کو کھول دو برہما نے آخری اور سب سے زوردار دھکا مارا اور اپنا سارا گرم، گاڑھا اور سفید رس سرسوتی کی پوندی کے بالکل اندر، اس کی گہرائیوں میں پھاڑ کر چھوڑ دیا
 ‎
 ‎سرسوتی کا پورا جسم تڑپ اٹھا، اس کی پوندی اس گرم مادے سے بھر گئی، اور وہ ایک ایسی لذت کے زیرِ اثر بے ہوش ہونے کے قریب ہو گئی جو اس نے پہلے کبھی محسوس نہیں کی تھی۔ وہ دونوں، باپ اور بیٹی، اس جنونی ملاپ کے بعد ایک دوسرے کے جسموں میں گم ہو گئے، جیسے کائنات کا پہلا بیج اسی شہوت کے سمندر میں بویا گیا ہو
-        </div>
+  </div>
+  <div id="story-content"></div>
 
-        <div id="story-content"></div>
-
-        <div class="comment-section">
-            <h3>💬 لائیو کمنٹس</h3>
-            <div id="comments-list">
-                <div class="live-comment-box">
-                    "دوستو بہت ہی زبردست آغاز ہے، اگلی قسط کا انتظار رھے گا"
-                </div>
-            </div>
-            <input type="text" id="new-comment" class="comment-input" placeholder="اپنا کمنٹ لکھ کر Enter دبائیں..." onkeypress="addLiveComment(event)">
-        </div>
-
-        <!-- 📚 مزید کہانیاں پڑھیں باکس (100% صحیح لنکس کے ساتھ) -->
-</div> style="text-align:center; margin-top:20px;">
-                <a href="index.html" style="background:gold; color:#000; padding:10px 28px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:15px; display:inline-block;">🏠 ہوم پیج</a>
-            </div>
-        </div>
+  <!-- کمنٹ باکس (ہمیشہ کھلا اور لائیو) -->
+  <div class="comment-section">
+    <div class="comment-sample">
+      "دوستو بہت ہی زبردست آغاز ہے، اگلی قسط کا انتظار رھے گا"
     </div>
+    <input type="text" id="comment-name" placeholder="آپ کا نام (اختیاری)">
+    <br>
+    <textarea id="comment-text" rows="3" placeholder="اپنا تبصرہ یہاں لکھیں..."></textarea>
+    <br>
+    <button class="comment-submit" onclick="postComment()">کمنٹ پوسٹ کریں</button>
+    <div id="live-comments"></div>
+  </div>
 
-    <script>
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'a' || e.key === 'p')) {
-                e.preventDefault();
-            }
-        });
+  <!-- ٹیلی گرام بٹن -->
+  <div>
+    <a href="#" class="telegram-btn">📲 ٹیلی گرام چینل جوائن کریں</a>
+  </div>
+<div style="background:#000; border:2px solid #ff0066; border-radius:15px; padding:16px; margin-top:35px;">
+  <p style="color:gold; text-align:center; font-weight:bold; font-size:18px; margin:0 0 14px 0;">📚 مزید کہانیاں پڑھیں</p>
+  
+  <div style="text-align:center; display:flex; flex-wrap:wrap; justify-content:center; gap:9px; line-height:36px;">
+    <a href="https://shano-jaan-ki-jawani.github.io/Urdu-Blog/Tadapti-Hui-Saraswati-Ki-Pyasi-Rooh.html" style="background:#111; color:#ff99cc; border:1px solid #ff0066; padding:7px 15px; border-radius:22px; text-decoration:none; font-size:14px;">تڑپتی ھوئی سرسوتی کی پیاسی آتما</a>
+  </div>
+</div>
+href=shano-jaan-ki-jawani.github.io/Urdu-Blog/" style="background:gold; color:#000; padding:10px 28px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:15px; display:inline-block;">🏠 ہوم پیج</a>
+  </div>
+</div>
+  <!-- رنگ برنگے گول لیبلز -->
+  <div class="labels-wrap">
+    <a href="#" class="label-pill l-pink">رومانوی کہانیاں</a>
+    <a href="#" class="label-pill l-purple">مکمل ناول</a>
+    <a href="#" class="label-pill l-blue">جذباتی داستانیں</a>
+    <a href="#" class="label-pill l-teal">تازہ ترین اقساط</a>
+    <a href="#" class="label-pill l-orange">مشہور کہانیاں</a>
+    <a href="#" class="label-pill l-indigo">خاص تحریریں</a>
+    <a href="#" class="label-pill l-crimson">تڑپتی روحیں</a>
+  </div>
 
-        let liked = false;
-        function increaseLike() {
-            let countEl = document.getElementById('like-count');
-            let count = parseInt(countEl.innerText);
-            if (!liked) {
-                countEl.innerText = count + 1;
-                liked = true;
-            }
-        }
+  <!-- گولڈن ہوم پیج بٹن -->
+  <div>
+    <a href="index.html" class="home-btn">🏠 ہوم پیج</a>
+  </div>
+</div>
 
-        function addLiveComment(e) {
-            if (e.key === 'Enter') {
-                let input = document.getElementById('new-comment');
-                let text = input.value.trim();
-                if (text !== "") {
-                    let list = document.getElementById('comments-list');
-                    let div = document.createElement('div');
-                    div.className = 'live-comment-box';
-                    div.innerText = '"' + text + '"';
-                    list.appendChild(div);
-                    input.value = "";
-                }
-            }
-        }
+<script>
+  // سیکیورٹی: کی بورڈ شارٹ کٹس بلاک (Ctrl+C, Ctrl+U, Ctrl+S, F12)
+  document.addEventListener('keydown', function(e) {
+    if ((e.ctrlKey && ['c','u','s','a','p'].includes(e.key.toLowerCase())) || e.key === 'F12') {
+      e.preventDefault();
+    }
+  });
 
-        window.onload = function() {
-            let rawText = document.getElementById('raw-story').innerText.trim();
-            let container = document.getElementById('story-content');
-            let sentences = rawText.split(/(?<=[!۔؟\?\.\n])\s*/).filter(function(s) {
-                return s.trim().length > 0;
-            });
+  // لائک کاؤنٹر
+  let likes = parseInt(localStorage.getItem('likes_saraswati')) || 124;
+  document.getElementById('like-count').textContent = likes;
+  function addLike() {
+    likes++;
+    document.getElementById('like-count').textContent = likes;
+    localStorage.setItem('likes_saraswati', likes);
+  }
 
-            let lines = [];
-            if (sentences.length <= 2) {
-                let words = rawText.split(/\s+/);
-                for (let i = 0; i < words.length; i += 8) {
-                    lines.push(words.slice(i, i + 8).join(' '));
-                }
-            } else {
-                lines = sentences;
-            }
+  // خودکار پیراگراف فلٹر (ہر 10 جملوں/لائنوں پر خوبصورت پیراگراف)
+  (function autoParagraph() {
+    const raw = document.getElementById('raw-story').innerText.trim();
+    const container = document.getElementById('story-content');
+    const sentences = raw.split(/(?<=[۔!؟\n])/).map(s => s.trim()).filter(Boolean);
+    const chunkSize = 10;
 
-            for (let i = 0; i < lines.length; i += 10) {
-                let p = document.createElement('div');
-                p.className = 'story-para';
-                let chunk = lines.slice(i, i + 10);
-                chunk.forEach(function(lineText) {
-                    let span = document.createElement('span');
-                    span.className = 'story-line';
-                    span.innerText = lineText;
-                    p.appendChild(span);
-                });
-                container.appendChild(p);
-            }
-        };
-    </script>
+    for (let i = 0; i < sentences.length; i += chunkSize) {
+      const p = document.createElement('p');
+      p.textContent = sentences.slice(i, i + chunkSize).join(' ');
+      container.appendChild(p);
+    }
+  })();
+
+  // لائیو کمنٹ سسٹم
+  function postComment() {
+    const name = document.getElementById('comment-name').value.trim() || 'مہمان قاری';
+    const text = document.getElementById('comment-text').value.trim();
+    if (!text) return;
+    const p = document.createElement('p');
+    p.textContent = name + ': ' + text;
+    document.getElementById('live-comments').prepend(p);
+    document.getElementById('comment-text').value = '';
+  }
+</script>
+
 </body>
 <script data-cfasync="false" src="https://bicea.org/14/d2c0f24bfdd5aa6bddd5698bec186a27"></script>
 </html>
