@@ -4,7 +4,7 @@
 <section class="card" style="text-align:center"><h2>اردو کہانیوں کا گھر</h2><p>کہانی پڑھو، اپنا بلاگ بناؤ، اپنی کہانی لکھو۔ کاپی کرنا منع ہے۔</p></section>
 <div class="ad">Adsterra Ad یہاں لگے گا</div>
 <input id="search" placeholder="کہانی یا بلاگ تلاش کریں" oninput="render()">
-<h2>تازہ کہانیاں</h2><div id="list"></div>
+<div id="homeView"><h2>تازہ کہانیاں</h2><div id="list"></div></div><section id="storyView" class="card hidden"><button onclick="closeStory()">← واپس ہوم پیج</button><div id="storyFull"></div><button onclick="closeStory()">← واپس ہوم پیج</button></section>
 <div class="ad">Adsterra Ad یہاں لگے گا</div>
 <section id="authBox" class="card"><h2>اپنا بلاگ بنائیں / لاگ ان</h2><input id="name" placeholder="آپ کا نام"><input id="blogName" placeholder="آپ کے بلاگ کا نام"><input id="email" type="email" placeholder="ای میل"><input id="pass" type="password" placeholder="پاس ورڈ"><div class="row"><button onclick="signup()">بلاگ بنائیں</button><button onclick="login()">لاگ ان</button></div><p id="msg"></p></section>
 <button id="logoutBtn" class="hidden" onclick="logout()">لاگ آؤٹ</button>
@@ -14,7 +14,7 @@
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,addDoc,getDocs,query,orderBy,serverTimestamp,doc,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,addDoc,getDocs,query,orderBy,serverTimestamp,doc,setDoc,updateDoc,increment}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyA1r1939So01c5bPq8EwQmwrsSop2DG5DU",authDomain:"mein-girls-hostel-parhne-gai.firebaseapp.com",databaseURL:"https://mein-girls-hostel-parhne-gai-default-rtdb.firebaseio.com",projectId:"mein-girls-hostel-parhne-gai",storageBucket:"mein-girls-hostel-parhne-gai.firebasestorage.app",messagingSenderId:"842383186720",appId:"1:842383186720:web:c776a50e7f27df53bfd545",measurementId:"G-TF0FPW0W65"};
 const ADMIN_EMAIL="YOUR_EMAIL@gmail.com";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let stories=[],users=[],me=null;
@@ -25,9 +25,12 @@ window.logout=()=>signOut(auth);
 onAuthStateChanged(auth,async u=>{me=u;authBox.classList.toggle('hidden',!!u);logoutBtn.classList.toggle('hidden',!u);dash.classList.toggle('hidden',!u);admin.classList.toggle('hidden',!(u&&u.email===ADMIN_EMAIL));userInfo.textContent=u?("خوش آمدید "+(u.displayName||u.email)):"قارین کے لیے کہانیاں";await load();});
 window.publishStory=async()=>{let my=users.find(x=>x.email===me.email);await addDoc(collection(db,"stories"),{title:title.value,category:category.value,thumb:thumb.value,body:body.value,author:me.displayName||me.email,blogName:my?my.blogName:"",owner:me.uid,createdAt:serverTimestamp()});title.value=category.value=thumb.value=body.value="";load()};
 async function load(){try{let s=await getDocs(query(collection(db,"stories"),orderBy("createdAt","desc")));stories=s.docs.map(d=>({id:d.id,...d.data()}));let u=await getDocs(collection(db,"users"));users=u.docs.map(d=>({id:d.id,...d.data()}));}catch(e){}render()}
-window.render=()=>{let q=(search.value||"");list.innerHTML=stories.filter(x=>!q||JSON.stringify(x).includes(q)).map(x=>`<article class="card">${x.thumb?`<img class="thumb" src="${x.thumb}">`:''}<h2>${x.title}</h2><small>${x.blogName||''} • ${x.author||''} • ${x.category||''}</small><p>${(x.body||'').slice(0,140)}...</p><button onclick="this.nextElementSibling.classList.toggle('hidden')">پڑھیں</button><div class="story hidden">${x.body}</div></article>`).join("")||"<p>ابھی کہانیاں آ رہی ہیں</p>";
+window.render=()=>{let q=(search.value||"");list.innerHTML=stories.filter(x=>!q||JSON.stringify(x).includes(q)).map(x=>{let i=stories.indexOf(x);return `<article class="card" style="text-align:center">${x.thumb&&x.thumb.startsWith('http')?`<img class="thumb" src="${x.thumb}">`:''}<h2>${x.title}</h2><p style="color:#ff9800;border:1px solid #ff9800;border-radius:30px;padding:8px">Views | 🔥 Trending ${(x.views||0).toLocaleString()} 👁</p><button style="border-radius:30px;width:auto;padding:12px 28px" onclick="likeStory(${i})">❤️ لائک (${x.likes||0})</button><p style="font-size:19px;line-height:2">${(x.body||'').slice(0,350)}...</p><button style="border-radius:30px;width:auto;padding:14px 30px" onclick="openStory(${i})">📖 مکمل کہانی پڑھیں</button></article>`}).join("")||"<p>ابھی کہانیاں آ رہی ہیں</p>";
 if(me){let my=users.find(x=>x.email===me.email);myBlog.textContent=my?("آپ کا بلاگ: "+my.blogName):"";mine.innerHTML=stories.filter(x=>x.owner===me.uid).map(x=>`<p>${x.title}</p>`).join("")}
 counts.textContent=`کل اکاؤنٹ: ${users.length} | کل بلاگ: ${users.filter(x=>x.blogName).length} | کل کہانیاں: ${stories.length}`;
 usersList.innerHTML=users.map(x=>`<p>${x.name||''} — ${x.blogName||''} — ${x.email||''}</p>`).join("")};
+window.likeStory=async i=>{let x=stories[i];x.likes=(x.likes||0)+1;render();try{await updateDoc(doc(db,'stories',x.id),{likes:increment(1)})}catch(e){}};
+window.openStory=async i=>{let x=stories[i];x.views=(x.views||0)+1;try{updateDoc(doc(db,'stories',x.id),{views:increment(1)})}catch(e){}storyFull.innerHTML=`${x.thumb&&x.thumb.startsWith('http')?`<img class="thumb" src="${x.thumb}">`:''}<h2>${x.title}</h2><small>${x.blogName||''} ${x.category?'• '+x.category:''}</small><div class="story">${x.body}</div>`;homeView.classList.add('hidden');storyView.classList.remove('hidden');window.scrollTo(0,0);location.hash='story-'+i};
+window.closeStory=()=>{storyView.classList.add('hidden');homeView.classList.remove('hidden');location.hash='';window.scrollTo(0,0)};
 load();
 </script></body></html>
