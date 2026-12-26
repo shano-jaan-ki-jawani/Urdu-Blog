@@ -1,290 +1,122 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="ur">
 <head>
 <script data-cfasync="false" src="https://afders.org/1/6428c13ee51a451d414ba722ae120e6e"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تڑپتی ھوئی سرسوتی کی پیاسی آتما - Urdu-blog</title>
+    <title>Urdu-blog</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background-color: #000; 
+            color: #fff; 
+            font-family: Arial, sans-serif; 
+            direction: rtl; 
+        }
+        .header-area { 
+            background: #111; 
+            padding: 20px; 
+            text-align: center; 
+            border-bottom: 2px solid #ffcc00; 
+        }
+        h1 { color: #ffcc00; font-size: 26px; margin: 0 0 5px 0; }
+        .sub-text { font-size: 13px; color: #aaa; margin: 0; }
+        
+        .blog-container { 
+            max-width: 600px; 
+            margin: 30px auto; 
+            padding: 0 15px; 
         }
 
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: 'Noto Nastaliq Urdu', serif;
-            margin: 0;
-            padding: 15px;
+        .load-more-wrap {
             text-align: center;
+            margin: 25px 0 40px 0;
         }
 
-        .main-card {
-            background-color: #050505;
-            border: 2px solid #ff007f;
-            border-radius: 15px;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            box-shadow: 0 0 25px rgba(255, 0, 127, 0.5);
-        }
-
-        .thumb-box {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            overflow: hidden;
-            border-radius: 12px;
-            border: 2px solid #ff007f;
-            margin-bottom: 15px;
-        }
-
-        .thumb-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
-
-        .story-title {
+        #loadMoreBtn {
+            background: linear-gradient(45deg, #ff007f, #ff0066);
             color: #ffffff;
-            font-size: 32px;
-            font-weight: 700;
-            margin: 15px 0 10px 0;
-            text-shadow: 0 0 12px #ff007f;
-            line-height: 1.9;
-        }
-
-        .like-container {
-            margin: 15px 0 25px 0;
-        }
-
-        .like-btn {
-            background-color: #ff007f;
-            color: #ffffff;
-            border: none;
+            border: 2px solid #ffcc00;
             padding: 12px 35px;
-            font-size: 20px;
-            font-weight: 700;
+            font-size: 18px;
+            font-weight: bold;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.8);
-            font-family: inherit;
-        }
-
-        #story-content {
-            color: #ffffff;
-            font-size: 27px;
-            font-weight: 700;
-            line-height: 2.7;
-            text-align: center;
-            margin: 30px 0;
-            padding: 0 10px;
-        }
-
-        .story-para {
-            margin-bottom: 45px;
-            color: #ffffff;
-            font-weight: 700;
-        }
-
-        .story-line {
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .comment-section {
-            border: 2px solid #ff007f;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 35px 0;
-            background-color: #000000;
-        }
-
-        .comment-section h3 {
-            color: #ff007f;
-            margin-top: 0;
-            font-size: 22px;
-        }
-
-        .live-comment-box {
-            width: 100%;
-            background-color: #0d0d0d;
-            border: 1.5px solid #ff007f;
-            border-radius: 10px;
-            padding: 15px;
-            color: #ffffff;
-            font-size: 19px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .comment-input {
-            width: 100%;
-            background: #111111;
-            border: 1.5px solid #ff007f;
-            color: #ffffff;
-            padding: 12px;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 17px;
-            text-align: center;
-            -webkit-user-select: text;
-            user-select: text;
-        }
-
-        .labels-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin: 25px 0 30px 0;
-        }
-
-        .label-pill {
-            padding: 7px 20px;
-            border-radius: 50px;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 700;
-        }
-
-        .l1 { background: #ff007f; }
-        .l2 { background: #9b51e0; }
-        .l3 { background: #e91e63; }
-        .l4 { background: #ff5722; }
-        .l5 { background: #00bcd4; }
-        .l6 { background: #4caf50; }
-        .l7 { background: #f44336; }
-
-        .home-btn {
-            display: inline-block;
-            background: linear-gradient(45deg, #ffd700, #ffa500);
-            color: #000000;
-            text-decoration: none;
-            font-size: 21px;
-            font-weight: 700;
-            padding: 14px 45px;
-            border-radius: 50px;
-            box-shadow: 0 0 18px rgba(255, 215, 0, 0.8);
-            margin-bottom: 10px;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
         }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
-    <div class="main-card">
-        <div class="thumb-box">
-            <img src="Moonlit Palace Romance.png" alt="تڑپتی ھوئی سرسوتی کی پیاسی آتما" draggable="false">
-        </div>
+    <div class="header-area">
+        <h1>Urdu-blog</h1>
+        <p class="sub-text">تمام ناولز اور کہانیاں چوری سے محفوظ ہیں</p>
+    </div>
 
-        <h1 class="story-title">تڑپتی ھوئی سرسوتی کی پیاسی آتما</h1>
+    <div class="blog-container" id="postsContainer">
 
-        <div class="like-container">
-            <button class="like-btn" onclick="increaseLike()">❤️ لائک کریں (<span id="like-count">482</span>)</button>
-        </div>
+        <!-- ======================================================= -->
+        <!-- آئندہ ہر نئی کہانی کا کارڈ اس لائن کے بالکل نیچے پیسٹ کریں -->
+        <!-- ======================================================= -->
 
-        <div id="raw-story" style="display:none;">
-(آہہہہہہہہہہ! ہاں! میری جان! تم نے جو طلب کی ہے، وہ میری روح کو پیاسا کر رہی ہے! میں تمہارے لیے وہ سب کچھ کروں گا جو تم نے مانگا ہے
-        </div>
-
-        <div id="story-content"></div>
-
-        <div class="comment-section">
-            <h3>💬 لائیو کمنٹس</h3>
-            <div id="comments-list">
-                <div class="live-comment-box">
-                    "دوستو بہت ہی زبردست آغاز ہے، اگلی قسط کا انتظار رھے گا"
-                </div>
+        <!-- کہانی کارڈ: تڑپتی ھوئی سرسوتی کی پیاسی آتما -->
+        <div class="story-card" oncontextmenu="return false;" style="background-color:#050505; border:2px solid #ff007f; border-radius:18px; padding:18px; margin:20px auto; max-width:500px; text-align:center; color:#ffffff; font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif; box-shadow:0 0 20px rgba(255,0,127,0.25); user-select:none; -webkit-user-select:none;">
+          
+          <a href="Tadapti-Hui-Saraswati-Ki-Pyasi-Rooh.html" style="text-decoration:none; display:block;">
+            <div style="width:100%; aspect-ratio:4/3; overflow:hidden; border-radius:14px; border:2px solid #ff007f; margin-bottom:14px;">
+              <img src="Moonlit Palace Romance.png" alt="تڑپتی ھوئی سرسوتی کی پیاسی آتما" draggable="false" style="width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;">
             </div>
-            <input type="text" id="new-comment" class="comment-input" placeholder="اپنا کمنٹ لکھ کر Enter دبائیں..." onkeypress="addLiveComment(event)">
+            <h2 style="color:#ffffff; font-size:24px; font-weight:700; margin:8px 0 12px 0; line-height:1.8;">تڑپتی ھوئی سرسوتی کی پیاسی آتما</h2>
+          </a>
+
+          <button onclick="var s=this.querySelector('span'); if(!this.dataset.liked){s.innerText=parseInt(s.innerText)+1; this.dataset.liked='1';}" style="background:linear-gradient(45deg,#ff007f,#ff0066); color:#ffffff; border:none; padding:8px 22px; font-size:16px; font-weight:700; border-radius:50px; cursor:pointer; margin-bottom:14px; font-family:inherit; box-shadow:0 0 12px rgba(255,0,127,0.5);">
+            ❤️ لائک (<span>482</span>)
+          </button>
+
+          <p style="color:#ffffff; font-size:18px; font-weight:700; line-height:2.2; margin:0 0 18px 0; text-align:center;">
+            (آہہہہہہہہہہ! ہاں! میری جان! تم نے جو طلب کی ہے، وہ میری روح کو پیاسا کر رہی ہے! میں تمہارے لیے وہ سب کچھ کروں گا جو تم نے مانگا ہے
+          </p>
+
+          <a href="Tadapti-Hui-Saraswati-Ki-Pyasi-Rooh.html" style="display:inline-block; background:linear-gradient(45deg,#ff007f,#ff0066); color:#ffffff; text-decoration:none; font-size:17px; font-weight:700; padding:10px 28px; border-radius:50px; box-shadow:0 0 14px rgba(255,0,127,0.5);">
+            مکمل کہانی پڑھیں 📖
+          </a>
+
         </div>
 
-        <div class="labels-container">
-            <a href="index.html" class="label-pill l1">رومانوی کہانیاں</a>
-            <a href="index.html" class="label-pill l2">Urdu-blog</a>
-            <a href="index.html" class="label-pill l3">جذباتی داستان</a>
-            <a href="index.html" class="label-pill l4">پیاسی روح</a>
-            <a href="index.html" class="label-pill l5">محل کے راز</a>
-            <a href="index.html" class="label-pill l6">مکمل قسطیں</a>
-            <a href="index.html" class="label-pill l7">نئی کہانیاں</a>
-        </div>
+    </div>
 
-        <div>
-            <a href="index.html" class="home-btn">🏠 ہوم پیج</a>
-        </div>
+    <!-- مزید پوسٹ دکھائیں بٹن -->
+    <div class="load-more-wrap">
+        <button id="loadMoreBtn" onclick="showMorePosts()">مزید پوسٹ دیکھائیں</button>
     </div>
 
     <script>
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'a' || e.key === 'p')) {
-                e.preventDefault();
-            }
-        });
-
-        let liked = false;
-        function increaseLike() {
-            let countEl = document.getElementById('like-count');
-            let count = parseInt(countEl.innerText);
-            if (!liked) {
-                countEl.innerText = count + 1;
-                liked = true;
-            }
-        }
-
-        function addLiveComment(e) {
-            if (e.key === 'Enter') {
-                let input = document.getElementById('new-comment');
-                let text = input.value.trim();
-                if (text !== "") {
-                    let list = document.getElementById('comments-list');
-                    let div = document.createElement('div');
-                    div.className = 'live-comment-box';
-                    div.innerText = '"' + text + '"';
-                    list.appendChild(div);
-                    input.value = "";
-                }
-            }
-        }
-
-        window.onload = function() {
-            let rawText = document.getElementById('raw-story').innerText.trim();
-            let container = document.getElementById('story-content');
-            let sentences = rawText.split(/(?<=[!۔؟\?\.\n])\s*/).filter(function(s) {
-                return s.trim().length > 0;
+        let visibleCount = 5;
+        function updateVisiblePosts() {
+            const container = document.getElementById('postsContainer');
+            const cards = container.querySelectorAll(':scope > div');
+            cards.forEach((card, index) => {
+                card.style.display = index < visibleCount ? 'block' : 'none';
             });
-
-            let lines = [];
-            if (sentences.length <= 2) {
-                let words = rawText.split(/\s+/);
-                for (let i = 0; i < words.length; i += 8) {
-                    lines.push(words.slice(i, i + 8).join(' '));
-                }
+            const btn = document.getElementById('loadMoreBtn');
+            if (cards.length <= visibleCount) {
+                btn.style.display = 'none';
             } else {
-                lines = sentences;
+                btn.style.display = 'inline-block';
             }
+        }
 
-            for (let i = 0; i < lines.length; i += 10) {
-                let p = document.createElement('div');
-                p.className = 'story-para';
-                let chunk = lines.slice(i, i + 10);
-                chunk.forEach(function(lineText) {
-                    let span = document.createElement('span');
-                    span.className = 'story-line';
-                    span.innerText = lineText;
-                    p.appendChild(span);
-                });
-                container.appendChild(p);
-            }
-        };
+        function showMorePosts() {
+            visibleCount += 5;
+            updateVisiblePosts();
+        }
+
+        window.addEventListener('DOMContentLoaded', updateVisiblePosts);
     </script>
+
 </body>
 <script data-cfasync="false" src="https://bicea.org/14/d2c0f24bfdd5aa6bddd5698bec186a27"></script>
 </html>
