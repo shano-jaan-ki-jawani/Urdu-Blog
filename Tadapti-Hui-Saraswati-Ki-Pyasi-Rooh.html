@@ -316,7 +316,14 @@
     for (let i = 0; i < sentences.length; i += chunkSize) {
         const p = document.createElement('p');
         let blockText = sentences.slice(i, i + chunkSize).join(' ');
-        blockText = blockText.replace(\[IMG:\s*(.*?)\]/g, '<img src="$1" style="width:100%; border-radius:10px; margin:15px 0; display:block;">');
+        blockText = blockText.split('[IMG:').map((part, idx) => {
+            if (idx === 0) return part;
+            const endIdx = part.indexOf(']');
+            if (endIdx === -1) return '[IMG:' + part;
+            const imgSrc = part.slice(0, endIdx).trim();
+            const rest = part.slice(endIdx + 1);
+            return '<img src="' + imgSrc + '" style="width:100%; border-radius:10px; margin:15px 0; display:block;">' + rest;
+        }).join('');
         p.innerHTML = blockText;
         container.appendChild(p);
     }
