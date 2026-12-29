@@ -63,6 +63,42 @@
         <!-- ======================================================= -->
         <!-- آئندہ ہر نئی کہانی کا کارڈ اس لائن کے بالکل نیچے پیسٹ کریں -->
         <!-- ======================================================= -->
+<div class="ub-home-card" style="width:100%; max-width:380px; background:#050505; border:2px solid #ff007f; border-radius:14px; padding:14px; text-align:center; color:#ffffff; font-family:'Noto Nastaliq Urdu',Arial,sans-serif; box-shadow:0 0 16px rgba(255,0,127,0.22);" oncontextmenu="return false;">
+  <a href="Peer-Sahab-Ka-Garam-Talab.html" style="text-decoration:none; color:inherit; display:block;">
+    <div style="width:100%; aspect-ratio:4/3; overflow:hidden; border-radius:10px; border:1px solid rgba(255,0,127,0.45);">
+      <img src="file_00000000a5909212adf03c32acfbe6a5.png" alt="پیر صاحب کا گرم تالاب" style="width:100%; height:100%; object-fit:cover; display:block;" />
+    </div>
+    <h3 style="margin:12px 0 8px; font-size:24px; font-weight:800; color:#ffffff; line-height:1.45;">پیر صاحب کا گرم تالاب</h3>
+  </a>
+
+  <div style="margin:6px 0 12px;">
+    <button type="button" onclick="ubCardLike(this)" data-key="ub_card_peer_sahab" style="background:#ff007f; color:#ffffff; border:none; border-radius:999px; padding:7px 20px; font-size:17px; font-weight:700; cursor:pointer;">
+      ❤️ لائک <span class="ub-like-num">0</span>
+    </button>
+  </div>
+
+  <p style="margin:0; font-size:18px; font-weight:600; color:#ffffff; line-height:1.8;">
+    میں آس وقت چھوٹا تھا مجھے آج بھی یاد ھے مگر اس جگہ کا مجھے یاد نہیں ھے وہ کون سی تھی بس اتنا یاد ھے
+  </p>
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll(".ub-home-card [data-key]").forEach(btn => {
+      const k = btn.getAttribute("data-key");
+      const saved = Number(localStorage.getItem(k) || 0);
+      btn.querySelector(".ub-like-num").textContent = saved;
+    });
+  })();
+
+  function ubCardLike(btn) {
+    const k = btn.getAttribute("data-key");
+    const next = Number(localStorage.getItem(k) || 0) + 1;
+    localStorage.setItem(k, String(next));
+    btn.querySelector(".ub-like-num").textContent = next;
+  }
+</script>
+
 
         <!-- کہانی کارڈ: تڑپتی ھوئی سرسوتی کی پیاسی آتما -->
         <div class="story-card" oncontextmenu="return false;" style="background-color:#050505; border:2px solid #ff007f; border-radius:18px; padding:18px; margin:20px auto; max-width:500px; text-align:center; color:#ffffff; font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif; box-shadow:0 0 20px rgba(255,0,127,0.25); user-select:none; -webkit-user-select:none;">
