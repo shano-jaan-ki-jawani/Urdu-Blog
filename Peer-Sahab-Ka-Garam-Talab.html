@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<script data-cfasync="false" src="https://afders.org/1/6428c13ee51a451d414ba722ae120e6e"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیر صاحب کا گرم تالاب - Urdu-Blog</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px 12px 40px;
+      background: #000000;
+      color: #ffffff;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    .story-card {
+      width: 100%;
+      max-width: 720px;
+      background: #050505;
+      border: 2px solid #ff007f;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 0 22px rgba(255, 0, 127, 0.25);
+    }
+
+    .thumb-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 0, 127, 0.45);
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-title {
+      margin: 16px 0 10px;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+
+    .like-row {
+      margin: 8px 0 20px;
+    }
+
+    .like-btn {
+      background: #ff007f;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.45);
+    }
+
+    .like-btn:active {
+      transform: scale(0.97);
+    }
+
+    .story-body {
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 2.15;
+      text-align: center;
+    }
+
+    .story-body p {
+      margin: 0 0 22px;
+    }
+
+    .comment-box {
+      margin-top: 26px;
+      padding: 16px;
+      border: 2px solid #ff007f;
+      border-radius: 14px;
+      background: #000000;
+      text-align: center;
+    }
+
+    .comment-box h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #ff66b2;
+    }
+
+    .comment-preview {
+      margin: 0 0 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #0d0d0d;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .comment-box textarea {
+      width: 100%;
+      min-height: 95px;
+      border: 2px solid #ff007f;
+      border-radius: 10px;
+      background: #050505;
+      color: #ffffff;
+      padding: 12px;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .comment-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-item {
+      background: #111111;
+      border-right: 3px solid #ff007f;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .telegram-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #0088cc;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .labels-wrap {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .label-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .lbl-1 { background: #e91e63; }
+    .lbl-2 { background: #9c27b0; }
+    .lbl-3 { background: #3f51b5; }
+    .lbl-4 { background: #009688; }
+    .lbl-5 { background: #ff5722; }
+
+    .home-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      background: linear-gradient(45deg, #d4af37, #ffd700);
+      color: #000000;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <article class="story-card">
+    <div class="thumb-wrap">
+      <img src="file_00000000a5909212adf03c32acfbe6a5.png" alt="پیر صاحب کا گرم تالاب" />
+    </div>
+
+    <h1 class="story-title">پیر صاحب کا گرم تالاب</h1>
+
+    <div class="like-row">
+      <button class="like-btn" id="likeBtn" type="button">❤️ لائک <span id="likeCount">0</span></button>
+    </div>
+
+    <div id="rawStory" style="display:none;">
+‎میں آس وقت چھوٹا تھا مجھے آج بھی یاد ھے مگر اس جگہ کا مجھے یاد نہیں ھے وہ کون سی تھی بس اتنا یاد ھے
+‎میں اپنے گھر والوں رشتے داروں کے ساتھ ایک مزار پر گئے وہاں ایک چھت چار دیواری کے اندر ایک گرم پانی کا تالاب تھا اور اس کے دروازے پر کچھ پہرا دے رھے تھے
+‎ہماری گھر کی عورتوں کو انتظار کرنا پڑا اس تالاب میں نہانے کا کیونکہ ابھی مرد حضرات نیا رھے تھے
+‎اخر کچھ دیر بعد سامنے دروازہ کھلا اور سب عورتوں کو تالاب میں نہانے کو بلایا گیا میں بھی اپنی ممی کے ساتھ اندر آیا تالاب بہت بڑا تھا پانی میں دھوئے نکل رھے تھے پانی بھی گرم تھا
+‎میری نظر سامنے گئی میں نے کہا دیکھا کے ایک عورت ننگی نہا تھی ھے میں نے نظریں وہاں سے ہٹاکر اپنوں کی طرف دیکھا ہماری عورتیں ممی وغیرہ سب ننگی ھو کر نہانے لگی ممی نے مجھے پکڑ کر کپڑے اتارنے لگی تاکہ مجھے نہلائے اور تالاب کی برکت ھو مجھ میں
+‎لیکن میں نے ممی سے کپڑے اتارنے کیلئے ہٹ گیا میری خالہ پاس کھڑی تھی مجھے پکڑ لیا ہنس ہنس کر مجھے نہلانے لگی مجھے خالہ کے بدن پر نظر کرنا شرم آرھی تھی میں نے اپنی آنکھیں بند کر لیتا اور ادھر اُدھر کی عورتوں کو دیکھ لیتا میں شرما رہا تھا مگر ہماری عورتیں مجھے چڑانے لگی اور میں ان کو دیکھتا ان کے بدن کو دیکھتا
+‎کچھ ھی دیر میں مجھے اپنی عورتوں کے بدن دیکھنے کو مزہ آنے لگا میں چھوٹا تھا کچھ پتا نہیں تھا مگر من کر رہا تھا ان کے ابھاروں سے کھیلوں سائٹ پر مجھے دو عورتیں نظر آئیں ایک دوسری کو نہلا رھی اور ایک دوسرے کے ابھاروں کو دبا رھی تھی
+‎خالہ آنٹی سے بولی آنٹی لگتا ھے ان عورتوں کو آپس میں مستی چڑھی ھے ممی بولیں تم ان پر دھیان نہ دو بس نہاؤ بہت سی عورتیں اندر ننگی نہا رھی تھی میں نے ایسا نظارہ آج تک کہیں نہیں دیکھا خالہ مجھے بار بار تنگ کرنے لگی میں چھوٹا تھا ننگا تھا خالہ مجھے چڑانے کیلئے میری پھلی کو پکڑنے لگی اور ہنستی میں جب تک پھلی کو ادھر اُدھر کرتا میری پھلی بھی الٹ ھو گئی
+‎خالہ نے پھلی کو ہاتھ لے کر کہا اس کو کیا ھو گیا اب میں کہتا تنگ خالہ کر رھی تھی مگر میری نظر آس پاس کی عورتوں پر تھی خالہ جتنی کوشش کرتی کے میری نظر اس پر پڑے مگر خالہ نے ممی شکایت کے میں آس پاس عورتوں کو دیکھ رہا ھوں ممی نے مجھے ڈانٹ دیا اور نہانے کا وقت ختم ھونے والا تھا ایک عورت اندر آکر سب کو بولی کپڑے پہن لوں وقت ختم ھو گیا 
+‎سب عورتیں میں کپڑے پہن کر باہر آئے لیکن خالہ نے مجھے اپنے ساتھ رکھا آج سے پہلے خالہ مجھ سے اتنی فری نہیں ھوئی جو آج ھو رھی تھی ساری سیرو تفریح میں میری پھلی سے کھیلتی تھی
+‎جب پھلی مستی میں ھوتی تو خالہ پکڑ لیتی اور اچھی طرح سہلاتی دھیرے سے بولی اگر تم کو پسند نہیں ھے تو نہ کروں
+‎اب میں کیا بولتا مزہ تو بہت آتا لیکن خالہ تھی شرم آتی تھی مگر خالہ بڑی بےشرم تھی پھلی کو کھڑی کرکے ہنس کر ممی اور آنٹی کو بتاتی ممی خالہ کو بولتی میرے بیٹے کو تنگ نہ کیا کر خالہ ہنس کر بولتی اچھا نہیں کرتی  
+‎
+‎ھم گھوم پھر کر گھر آگئے خالہ میری ممی اور پاپا سے بڑی تھی خالہ چالیس سال کی تھی مگر خالہ شادی شدہ نہیں تھی
+‎اتنی عمر ھو گئی تھی ایک رات کھانے پر خالہ نے اپنے کمرے کا اے سی خراب ھونے کا بتایا خالہ کو میرے ساتھ سونے کا بول دیا کل اے سی ٹھیک ھو گا
+‎کھانا کھا کر ھم روم میں آئے سونے کیلئے ھم لیٹے تو خالہ نے میری پھلی الٹ کیوں ھوتی ھے اس پر باتیں کرنے لگی اور پھلی کو بھی الٹ کر دیا خالہ نے کہا کے تمہاری پھلی کو کسی نے ہونٹوں میں لیا ھے تو ٹھیک ھے نہیں لیا تو تم بڑے ھو کر کچھ نہیں کر پاؤ گے
+‎میں سن کر گھبراہٹ میں کہا کسی نے نہیں کیا خالہ ھی تھی مجھ سے اس طرح کی باتیں کرتی تھی بولی پھر ھونٹوں میں دو نہیں تو یہ خراب ھو جائے گی میں کہا مجھے نہیں پتا کون لے گی خالہ نے کہا میں لے لوں گی مگر وعدہ کرو کسی کو بتاؤں گے نہیں 
+‎میں نے کہا میں کب بتاتا ھوں آپ خود سب کو بتاتی ھو بولی وہ تو مزاق کرتی ھوں مگر یہ بات سیریز ھے میں نے کہا ایسی بات ھے تو میں نہیں بتاؤں گا خالہ نے کہا پھر تم نے میرا ساتھ دینا ھے میں نے کہا ٹھیک ھے
+‎خالہ نے پھلی باہر نکال ہاتھ میں مسلنے لگی مجھے مزہ آرہا تھا پھلی چار انچ لمبی اور موٹی تھی خالہ نے اپنے سر کے بال باندھ کر میری ٹانگوں کے بیچ میں بیٹھ کر پھلی کو چومنے لگی
+‎جب خالہ نے پھلی کو منہ لے کر چوسنے لگی یہ انداز اور خالہ کا چہرے میں ایسی مستی تھی اور مجھے خالہ پری لگ رھی تھی خالہ نے پوچھا کے کیسا لگ رہا ھے میں نے کہا خالہ آپ بہت پیاری ھو خالہ نے اپنی قمیض اتار دی 
+‎کی کالی برا میں گورے بھاری ابھار بہت پیارے لگ رھے تھے خالہ مجھے دیکھا کر پھلی کو پیار کر رھی تھی خالہ نے کہا تم کو مجھ میں کیا پسند ھے میں نے خالہ کو کہا خالہ آپ کے بھاری ابھار بہت اچھے ہیں خالہ نے کہا دیکھنا ھے میں نے کہا ہاں دیکھنا ھے
+‎خالہ نے میری طرف اپنی کمر کرتی کہا برا کے ہُک کھولو پیر کے گرم تالاب میں جو خالہ کے ممے دیکھے تھے بہت پسند آئے پر شرم تھی میں نے جلدی سے برا کے ہُک کھولے برا اتار کر خالہ نے جب اپنے ابھار میرے سامنے پکڑ کر سہلاتی بولی کتنے پیارے ہیں میں نے کہا بہت پیارے ہیں
+‎خالہ نے کہا کھیلو گے میں نے کہا ہاں خالہ میرے اوپر لیٹ کر مجھے چومنے لگی پھر کروٹ لی مجھے بانہوں میں بھر کر میں خالہ کے اوپر آگیا خالہ نے پھلی کو پکڑ کر پوندی پر کر کے کہا اسے اندر کر کے ابھاروں سے کھیلوں
+‎میں نے پوری پھلی اتار دی پھلی جیسے اندر آئی تو پوندی بہت تپش میں تھی جیسے اندر کوئی آگ جل رھی ھو لیکن اس تپش نے پھلی کو پکا لیا میں ابھاروں سے پیار کرتے کھیلنے لگا
+‎خالہ نے میری کمر کو پکڑ کر مجھے آگے پیچھے کرتے کہا ایسے حرکت کرتے رھوں پھلی اندر باہر ھو رھی تھی میں اسی طرح کرنے لگا خالہ بولتی اور تیز جھٹکے سے اتارو پھلی نکال کر ڈالوں خالہ مجھے پیار کر رھی تھی
+‎خالہ گھٹنوں کے بل ھو کر بولی اتار کر ویسے کروں میں اب خالہ سے سیکھ گیا میں کرنے لگا کمرے میں مستی گرم سانسیں تھی خالہ نے کہا پوندی دیکھو گے پیار کروگے میں نے پوندی کھول کر دیکھی اور پیار کیا مگر پوندی بہت گیلی ھو جاتی تھی مکھن کی طرح پتا نہ چلا صبح ھو گئی 
+‎خالہ نے کہا کسی کو بتانا نہیں اب ھم روز کرینگے میں نے کہا ٹھیک ھے خالہ نے کہا میرا اے سی ٹھیک ھے پیر والے تالاب میں پھلی بہت اچھی لگی تھی تب سے من تھا اس کے بعد خالہ اور میں بہت کرنے لگے ایک رات پوندی میں پہلی بار پھلی کا رس نکال گیا خالہ بہت خوش ھوئی اور بولی آج مجھے تمہاری مردانی محسوس ھوئی
+‎ایک رات خالہ کی طبیعت خراب تھی خالہ کی موٹی ڈھام کا کہا لیکن نے انکار نہ کیا میں اتار دیا لیکن دن میں خالہ بمار ھونے لگی خالہ مجھے ساتھ لے کر چیکپ کرایا پتا چلا خالا پریگنٹ ھے خالہ پہلے بہت خوش ھوئی پھر ایک دم ڈر کر کہا کوئی پوچھے گا تو میں کیا بولوں گی
+‎خالہ نے مجھے کہا تم بس چپ رہنا میں چاہتی ھوں یہ ھو کر رھے ھیں نے کہا ٹھیک ھے ایک دن پتا چلا گھر میں ایک پیر آیا ھوا ھے اور خالہ پر جب حاضر ھے جب کہتا ھے کے اس کے پیٹ میں میرا بچہ ھے اسے کسی نقصان دیا تو میں ان کی نصل ختم کر دوں گا
+‎میں سمجھ گیا کہ خالہ کتنی ڈرامے باز ھے لیکن مجھے تو خالہ سے تھا اس کے ڈرامے سے نہیں آخر سب گھر والوں نے سچ مان کر وعدہ کیا کے ھم آپ کے بچہ کی اچھی پرورش کریں گے پھر پیر صاحب نے کہا پھر کبھی تم آئے تو تجھے جلا دوں گا خالہ کے جن نے کہا نہیں آؤں گا اگر یہ بچے کو نقصان نہ دیں تو پھر گھر والوں نے وعدہ کیا اور خالہ کا جن خالہ سے نکلا خالہ بیٹھی بیٹھی بہوش ھو کر گھر جاتی ھے
+‎پیر صاحب دھونی دے کر پانی دم کرکے خالہ کے چہرے پر چھینٹے مارتا ھے خالہ ہوش میں آگئی پیر صاحب دس ہزار کے کر چلا جاتا خالہ کو آرام کرنے کیلئے اکیلا چھوڑ دیا جاتا ھے پھر رات کو خالہ میرے پاس آگئی ھم مست ھو گئے خالہ بولی دیکھا میرا کمال میں نے کہا پیر صاحب تیرا تھا بولی نہیں یہ تو تیرا پاپا لایا تھا لگتا ھے وہ نقلی پیر تھا بلکل میرے جن کی طرف 
+‎جب خالہ بولتی تم اس کے پاپا ھو تو میں خالہ کو بہت لذت دیتا دن با دن خالہ کا پیٹ بڑا ھو رہا تھا سب بولتے کے بس انسان پیدہ ھو ھم بے خبر اپنی مستی میں ھوتے
+‎خالہ کو ایک خوبصورت بیٹی ھوئی خالہ کی عمر زیادہ تھی مگر میری ممی سے چھوٹی لگتی تھی ایک رات خالہ نے بتایا کے ایک لڑکے سے کرتی کالج کے وقت میں لیکن اس نے شادی نہیں کی تو خالہ نے کسی سے شادی نہیں کی بولی شاید تم سے یہ ھونا تھا
+‎ممی پاپا کو میری شادی کی پڑ گئی خالہ بولتی مجھے چھوڑ تو نہیں دوگے میں نے کہا خالہ تم ھی اس سے شادی کرا دو جس کو تمہارا پتا ھو خالہ بولی ٹھیک ھے میں پتا کر بتاتی ھوں میں نے کہا خالہ ھم تینوں ایک ساتھ کریں گے
+‎خالا بولی یہاں کیسے اس کیلئے الگ گھر ھوں جہاں ھم تینو ھوں میں نے کہا ہاں یہاں سب ہیں خالہ بولی پھر ایسا کرتے ہیں میں دوسرا گھر لیتی ھوں اور تمہیں وہ گفٹ کروں گی وھی رھوں گی میں نے کہا خالہ تم ہر بات میں بہت چلاک ھو خالا نے کہا ھم پہلے گھر لیتے ہیں خالہ نے ممی سے کہا کے میں گھر لے رھی ھوں میری شادی وہ خود کرایے گی اپنے پاس رکھے گی
+‎سب مان گھر مل گیا گھر سجانے کا بول کر ھم راتیں رنگین کرتے خالا مجھے اپنی سہیلی سے ملوانے والی تھی کچھ دیر بعد خالہ کی عمر کی ایک عورت آئی پتا چلا لڑکی کی ممی ھے رات بھر ھم تینو مصروف رھے لڑکی کی ممی کو میں پسند آگیا پھر لڑکی دیکھی ھم نے لڑکی تو کمال تھی دونوں کے ساتھ رات گزاری کچھ دن بعد شادی ھوئی اور سوہاگ کا موقعہ خالہ نے اکیلے میں دیا
+    </div>
+
+    <div class="story-body" id="storyOutput"></div>
+
+    <section class="comment-box" aria-label="لائیو کمنٹ باکس">
+      <h3>لائیو کمنٹس</h3>
+      <p class="comment-preview">دوستو بہت ہی زبردست آغاز ہے، اگلی قسط کا انتظار رھے گا</p>
+      <textarea id="commentInput" placeholder="اپنا کمنٹ یہاں لکھیں..."></textarea>
+      <div class="comment-list" id="commentList"></div>
+    </section>
+
+    <a class="telegram-btn" href="https://t.me/" target="_blank" rel="noopener">ٹیلی گرام چینل</a>
+<div dir="rtl" style="background:#000000; border:2px solid #ff0066; border-radius:15px; padding:18px; margin-top:35px; text-align:center; box-shadow:0 0 15px rgba(255,0,102,0.35);">
+  <p style="color:gold; text-align:center; font-weight:bold; font-size:18px; margin:0 0 14px 0;">
+    📚 مزید کہانیاں پڑھیں
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:18px;">
+    <a href="https://shano-jaan-ki-jawani.github.io/Urdu-Blog/Tadapti-Hui-Saraswati-Ki-Pyasi-Rooh.html" style="background:#111111; color:#ff99cc; border:1px solid #ff0066; padding:7px 16px; border-radius:22px; text-decoration:none; font-size:14px; font-weight:bold; display:inline-block;">
+      تڑپتی ھوئی سرسوتی کی پیاسی آتما
+    </a>
+  </div>
+
+  <div style="text-align:center; margin-top:10px;">
+    <a href="https://shano-jaan-ki-jawani.github.io/Urdu-Blog/" style="background:gold; color:#000000; padding:10px 28px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:15px; display:inline-block; box-shadow:0 0 10px rgba(255,215,0,0.4);">
+      🏠 ہوم پیج
+    </a>
+  </div>
+</div>
+
+    <div class="labels-wrap">
+      <a class="label-pill lbl-1" href="#story">کہانیاں</a>
+      <a class="label-pill lbl-2" href="#mystery">پراسرار</a>
+      <a class="label-pill lbl-3" href="#memories">یادیں</a>
+      <a class="label-pill lbl-4" href="#urdu">اردو بلاگ</a>
+      <a class="label-pill lbl-5" href="#episodes">اقساط</a>
+    </div>
+
+    <a class="home-btn" href="index.html">🏠 ہوم پیج</a>
+  </article>
+
+  <script>
+    const STORY_KEY = "urdu_blog_peer_sahab_garam_talab";
+
+    // Auto Paragraph + Auto Image Filter ([IMG:...]) + ~10-line grouping
+    function renderStory() {
+      const raw = document.getElementById("rawStory").textContent.trim();
+      const parts = raw.split("[IMG:");
+      let html = parts[0];
+
+      for (let i = 1; i < parts.length; i++) {
+        const splitIdx = parts[i].indexOf("]");
+        if (splitIdx !== -1) {
+          const imgName = parts[i].slice(0, splitIdx).trim();
+          const rest = parts[i].slice(splitIdx + 1);
+          html += `<img src="${imgName}" style="width:100%; border-radius:10px; margin:15px 0; display:block;" alt="کہانی کی تصویر">`;
+          html += rest;
+        } else {
+          html += "[IMG:" + parts[i];
+        }
+      }
+
+      const sentences = html
+        .split(/(?<=[۔.!?؟])\s+|\n+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const linesPerParagraph = 10;
+      const container = document.getElementById("storyOutput");
+      container.innerHTML = "";
+
+      for (let i = 0; i < sentences.length; i += linesPerParagraph) {
+        const chunk = sentences.slice(i, i + linesPerParagraph).join(" ");
+        const p = document.createElement("p");
+        p.innerHTML = chunk;
+        container.appendChild(p);
+      }
+    }
+
+    // Like counter
+    const likeBtn = document.getElementById("likeBtn");
+    const likeCountEl = document.getElementById("likeCount");
+    let likes = Number(localStorage.getItem(STORY_KEY + "_likes") || 0);
+    likeCountEl.textContent = likes;
+
+    likeBtn.addEventListener("click", () => {
+      likes += 1;
+      localStorage.setItem(STORY_KEY + "_likes", String(likes));
+      likeCountEl.textContent = likes;
+    });
+
+    // Always-open live comment box (Enter saves comment; no green button)
+    const commentInput = document.getElementById("commentInput");
+    const commentList = document.getElementById("commentList");
+    let comments = JSON.parse(localStorage.getItem(STORY_KEY + "_comments") || "[]");
+
+    function drawComments() {
+      commentList.innerHTML = "";
+      comments.forEach(text => {
+        const div = document.createElement("div");
+        div.className = "comment-item";
+        div.textContent = text;
+        commentList.appendChild(div);
+      });
+    }
+
+    commentInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        const val = commentInput.value.trim();
+        if (!val) return;
+        comments.unshift(val);
+        localStorage.setItem(STORY_KEY + "_comments", JSON.stringify(comments));
+        commentInput.value = "";
+        drawComments();
+      }
+    });
+
+    // Protection locks
+    document.addEventListener("copy", e => e.preventDefault());
+    document.addEventListener("cut", e => e.preventDefault());
+    document.addEventListener("dragstart", e => e.preventDefault());
+
+    renderStory();
+    drawComments();
+  </script>
+</body>
+<script data-cfasync="false" src="https://bicea.org/14/d2c0f24bfdd5aa6bddd5698bec186a27"></script>
+</html>
