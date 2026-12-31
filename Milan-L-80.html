@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<script data-cfasync="false" src="https://afders.org/1/6428c13ee51a451d414ba722ae120e6e"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملن- L.80 - Urdu-Blog</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Arial, sans-serif;
+    margin: 0;
+    padding: 15px;
+    text-align: center;
+  }
+  .main-card {
+    background-color: #050505;
+    border: 2px solid #ff007f;
+    border-radius: 15px;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.35);
+    text-align: center;
+  }
+  .thumb-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid #ff007f;
+    margin-bottom: 15px;
+  }
+  .thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+  .story-title {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 10px 0 15px 0;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.7);
+  }
+  .like-btn {
+    background: linear-gradient(45deg, #ff007f, #ff0066);
+    color: #ffffff;
+    border: none;
+    padding: 10px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.6);
+    margin-bottom: 25px;
+    font-family: inherit;
+    transition: transform 0.2s;
+  }
+  .like-btn:active {
+    transform: scale(0.95);
+  }
+  #story-container {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 2.3;
+    text-align: center;
+    padding: 10px 5px;
+  }
+  #story-container p {
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  .story-inline-img {
+    width: 100%;
+    border-radius: 10px;
+    margin: 15px 0;
+    display: block;
+    border: 2px solid #ff007f;
+    pointer-events: none;
+  }
+  /* لائیو کمنٹ باکس */
+  .comment-section {
+    margin-top: 30px;
+    border: 2px solid #ff007f;
+    border-radius: 12px;
+    padding: 18px;
+    background-color: #000000;
+    text-align: center;
+  }
+  .comment-heading {
+    color: #ff007f;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+  .comment-input {
+    width: 100%;
+    background: #0d0d0d;
+    border: 1.5px solid #ff007f;
+    border-radius: 10px;
+    color: #ffffff;
+    padding: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    text-align: center;
+    margin-bottom: 10px;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .comment-submit {
+    background-color: #ff007f;
+    color: #ffffff;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: 15px;
+  }
+  .live-comment-list {
+    text-align: center;
+  }
+  .single-comment {
+    background: #111111;
+    border: 1px solid #ff007f;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    color: #ffffff;
+    font-size: 17px;
+  }
+  /* ٹیلی گرام بٹن */
+  .telegram-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: linear-gradient(45deg, #0088cc, #00aaff);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 0 12px rgba(0, 136, 204, 0.6);
+  }
+  /* رنگ برنگے لیبلز */
+  .labels-box {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .label-pill {
+    text-decoration: none;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: bold;
+    display: inline-block;
+  }
+  /* گولڈ ہوم پیج بٹن */
+  .home-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: linear-gradient(45deg, #ffd700, #ffb700);
+    color: #000000;
+    text-decoration: none;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+  }
+</style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+
+<div class="main-card">
+  <!-- تھمب نیل تصویر 4:3 -->
+  <div class="thumb-box">
+    <img src="file_0000000048d892119cf925dd12d99bf1.png" alt="ملن- L.80">
+  </div>
+
+  <!-- کہانی کا ٹائٹل -->
+  <h1 class="story-title">ملن- L.80</h1>
+
+  <!-- گلابی لائک بٹن -->
+  <button class="like-btn" onclick="addLike()">❤️ پسند کریں (<span id="like-count">80</span>)</button>
+
+  <!-- خام کہانی کا ڈیٹا (یہاں پوری کہانی پیسٹ کریں) -->
+  <div id="raw-story" style="display:none;">
+‎ملن گھر اس میں ایک آتما رہتی تھی۔ یہ آتما کوئی عام آتما نہیں تھی اس گھر کا نام 'ملن' تھا۔ ملن گھر سالوں سے بند تھا، اس کا کوئی وارث نہ تھا اور یہ جگہ برسوں سے ویران پڑی تھی۔
+‎ایک بَنّی نام کا بزنس مین تھا جو کئی ہوٹلوں کا مالک تھا۔ زندگی میں وہ پہلے بہت غریب تھا، مگر اپنی محنت سے اس مقام تک پہنچا تھا۔ کسی نے بنّی کو ملن گھر خریدنے کا مشورہ دیا کیونکہ یہ شاندار عمارت اب ویران پڑی تھی۔ بنّی نے کورٹ سے قانونی طور پر ملن گھر خرید لیا اور اس کی مرمت کرانا شروع کر دی۔ اس نے عمارت کو ایک دم چمکا دیا اور دنیا بھر کے چینلز پر اس کے اشتہارات چلا دیے۔
+‎اب یہ پرانا 'ملن گھر' نہیں رہا تھا؛ نام تو وہی تھا مگر اب یہ ایک عالیشان ہوٹل میں بدل چکا تھا۔ اس ہوٹل میں بہت سے کمرے تھے، مگر ایک خاص کمرہ تھا جس کا نمبر تھا: ملن-L.80۔
+‎اس کمرے میں ایک آتما کا بسیرا تھا، لیکن اس بات کا علم کسی کو تو کیا، خود بنّی کو بھی نہیں تھا۔
+‎ہوٹل کُھلتے ہی دنیا بھر سے لوگ یہاں آنے لگے۔ سب کچھ بہت اچھا چل رہا تھا، مگر جلد ہی کمرہ نمبر ملن-L.80 کے بارے میں عجیب و غریب باتیں گردش کرنے لگیں۔ جب بھی کوئی فیملی اس کمرے میں ٹھہرتی، تو آدھی رات کو خوف کے مارے بنا کوئی شکایت کیے چپ چاپ ہوٹل چھوڑ کر چلی جاتی۔ ایسا لگتا تھا جیسے اس کمرے کی آتما کو وہاں کسی فیملی یا مرد کا وجود برداشت ہی نہیں تھا۔
+‎پھر ایک روز ایک حیران کن واقعہ پیش آیا۔ ایک اکیلی خاتون ہوٹل میں آئی اور کاؤنٹر پر آتے ہی اس نے خاص طور پر کمرہ نمبر ملن-L.80 کا مطالبہ کیا۔ عملے نے اسے کمرہ دے دیا۔ سب کو ڈر تھا کہ شاید وہ بھی راتوں رات بھاگ جائے گی، مگر اگلی صبح جب وہ خاتون کمرے سے باہر نکلی تو اس کے چہرے پر ایک عجیب سی چمک اور گہرا اطمینان تھا۔ وہ بے حد خوش ہو کر وہاں سے چلی گئی۔
+‎اس واقعے کے بعد تو جیسے اس کمرے کی قسمت ہی بدل گئی۔ اب اس کمرے کو صرف خواتین ہی بُک کروانے لگیں۔ یہ کمرہ آن لائن بُک ہونے لگا، مگر شرط یہ تھی کہ وہاں کوئی فیملی نہیں رہ سکتی تھی—صرف اکیلی خواتین۔
+‎بنّی یہ سب دیکھ کر گہری سوچ میں پڑ گیا۔ ایک بزنس مین ہونے کے ناطے یہ اس کے لیے ایک معمہ تھا۔ حقیقت جاننے کے لیے ایک رات بنّی نے خود اس کمرے میں سونے کا فیصلہ کیا۔ وہ ساری رات جاگتا رہا، کمرے کا کونا کونا چھان مارا، مگر حیرت انگیز طور پر اس کے ساتھ کچھ بھی نہیں ہوا۔ کمرے میں بالکل سناٹا تھا۔
+‎اگلے چند دنوں تک بنّی نے ہر اس خاتون سے بات کرنے کی کوشش کی جو ملن-L.80 میں قیام کر کے باہر آتی تھی، مگر ہر عورت مسکرا کر ٹال جاتی اور کوئی بھی اندر کا راز بتانے کو تیار نہ ہوتی۔ ان کی پراسرار خاموشی بنّی کی بے چینی کو مزید بڑھا رہی تھی۔
+‎آخرکار، بنّی نے اپنے آفس کی کھڑکی سے باہر دیکھتے ہوئے ایک فیصلہ کیا۔ وہ سمجھ چکا تھا کہ یہ کمرہ اپنا راز صرف ایک عورت کے سامنے ہی کھولتا ہے۔ اس نے خود سے کہا: "اگر مجھے اس کمرے کی حقیقت جاننی ہے، تو مجھے کسی ایسی خاتون کا سہارا لینا ہوگا جو اندر جا کر اس آتما کا سامنا کر سکے۔"
+‎
+‎
+‎
+‎
+‎بنّی نے اپنے اس خفیہ مشن کے لیے کسی عام لڑکی کے بجائے ایک انتہائی ذہین اور نڈر پرائیویٹ جاسوس 'عائشہ' کا انتخاب کیا۔ بنّی نے عائشہ کو ہوٹل کے تمام حالات بتائے اور ایک بھاری رقم کی پیشکش کرتے ہوئے کہا کہ اسے صرف ایک رات کمرہ نمبر ملن-L.80 میں گزارنی ہے اور صبح آ کر ہر وہ بات بتانی ہے جو اس کمرے میں ہوتی ہے۔
+‎منصوبے کے تحت عائشہ ایک عام مسافر بن کر ہوٹل آئی اور کمرہ نمبر ملن-L.80 میں داخل ہو گئی۔ اس کے پرس میں ایک انتہائی طاقتور خفیہ کیمرہ اور وائس ریکارڈر چھپا ہوا تھا، جس کا براہِ راست رابطہ بنّی کے لیپ ٹاپ سے تھا۔ بنّی اپنے آفس میں بیٹھا اسکرین پر نظریں جمائے سانس روکے انتظار کر رہا تھا۔
+‎رات کے ٹھیک بارہ بجے کمرے کا درجہ حرارت اچانک گرنے لگا۔ بنّی کے لیپ ٹاپ کی اسکرین پر ہلکی سی لرزش ہوئی اور پھر کیمرہ خود بخود بند ہو گیا—صرف آواز باقی رہ گئی۔ کمرے میں پھیلی خوشبو کے ساتھ ایک انتہائی پُرسکون 
+‎
+‎آفس میں بیٹھا بنّی حیران تھا کیونکہ مائیک سے اب کوئی آواز نہیں آ رہی تھی، صرف ایک گہرا سناٹا تھا۔ بنّی کا دل زور زور سے دھڑکنے لگا۔ وہ ساری رات کمرے کے باہر چکر لگاتا رہا، مگر دروازہ اندر سے بند تھا۔
+‎صبح کی پہلی کرن پھوٹتے ہی کمرہ نمبر ملن-L.80 کا دروازہ کھلا۔ بنّی فوراً آگے بڑھا۔ عائشہ باہر آئی، مگر یہ وہ کل والی سخت مزاج جاسوس نہیں تھی۔ اس کی آنکھوں میں تپش تھی اور چہرے پر سکون اور روشنی تھی۔
+‎بنّی نے بے تابی سے پوچھا: "عائشہ! اندر کیا ہوا؟ کیمرہ کیوں بند ہو گیا تھا؟ وہ آتما کون ہے؟"
+‎
+‎
+‎
+‎
+‎عائشہ کی پراسرار خاموشی اور اس کے واپس لوٹائے گئے چیک نے بنّی کو مزید ضدی بنا دیا تھا۔ وہ سمجھ گیا کہ جذباتی اور اصول پسند لوگ اس راز کو کبھی نہیں کھولیں گے۔ اسے کسی ایسے شخص کی ضرورت تھی جس کے لیے جذبات سے زیادہ پیسہ اہمیت رکھتا ہو۔
+‎
+‎
+‎بنّی نے شہر کے ایک ایسے حلقے کا رخ کیا جہاں زندگی کی تلخیوں نے انسان کو بے حس بنا دیا تھا۔ وہاں اس کی ملاقات 'روبی' نامی ایک تیز طرار اور بازاری خاتون سے ہوئی، جسے صرف اپنی قیمت سے غرض تھی۔ بنّی نے اس کے سامنے نوٹوں کی گڈیاں رکھیں اور صاف لفظوں میں کہا: "تمہیں صرف ایک رات کمرہ نمبر ملن-L.80 میں گزارنی ہے اور صبح آ کر مجھے ہر ایک لفظ سچ سچ بتانا ہے۔"
+‎روبی پیسوں کے لالچ میں فوراً تیار ہو گئی۔ رات ہوئی اور روبی کو اس پراسرار کمرے میں بھیج دیا گیا۔ بنّی ساری رات بے چینی سے صبح کا انتظار کرتا رہا۔
+‎اگلی صبح جب روبی کمرے سے باہر نکلی تو وہ بھی باقی خواتین کی طرح تھوڑی بدلی ہوئی اور پرکشش تھی، مگر پیسوں کی چمک نے اس کی زبان کھول دی۔ اس نے بنّی کے آفس میں بیٹھ کر وہ سب کچھ اگل دیا جو کمرے میں ہوا تھا۔ اس نے 
+‎بتایا کہ 
+‎
+‎میں جاکر بیڈ پر سیدھی لیٹ گئی مجھے محسوس ھوا کوئی کمرے میں موجود ھے اچانک میری نظر 
+‎ایک موٹے تگڑے اور تپش بھرے پرکشش ڈامبھے پر پڑی جو ٹیبل کے نیچے چھپ گیا
+‎اس 
+‎ڈامبھے کو دیکھتے ھی میرے جسم میں تپش بھر گئی میں مستی میں آگئی 
+‎ڈامبھا اپنا ٹوپہ پھیلائے ٹیبل سے مجھے دیکھ رہا تھا
+‎میں نے ڈامبھے کو آنے کا اشارہ کیا ڈامبھا جیسے جیسے میری پاس آرہا تھا میرے جسم میں آگ بھڑک رھی تھی میری پُوندی گیلی ھونے لگی ابھاروں کی نپلیں کھڑی ھونے لگی
+‎ڈامبھا آکر میرے مخمل ھونٹوں کو لمس کرنے لگا میں ڈامبھے کو اپنے ھونٹوں سے چومنے لگی اور منہ میں لے کر چوسنے لگی
+‎
+‎
+‎
+‎
+‎"جیسے ہی میں نے اس تپتے ہوئے، موٹے اور تگڑے ڈامبھے کو اپنے منہ میں لیا، میرا دماغ سن ہو گیا۔ وہ کوئی عام ڈامبھا نہیں تھا، اس کا ذائقہ اور اس کی تپش میرے حلق سے ہوتی ہوئی میرے پورے وجود میں بجلی کی طرح دوڑ رہی تھی۔ میں اس کے سر کو اپنی زبان سے سہلا رہی تھی، اسے پوری شدت سے چوس رہی تھی، اور میرا دل زور زور سے دھڑک رہا تھا۔ میرے منہ سے لعاب بہہ رہا تھا، لیکن مجھے پرواہ نہیں تھی، مجھے بس اس تپش میں ڈوبنا تھا۔
+‎
+‎میں نے اسے اپنے منہ سے باہر نکالا اور اپنی آنکھوں کے سامنے اسے رینگتے ہوئے دیکھا۔ وہ ڈامبھا کسی سانپ کی طرح میری ابھاروں کی طرف بڑھ رہا تھا۔ میں نے اپنے دونوں ہاتھوں سے اپنے ابھاروں کو پکڑا، میری نپلیں اس وقت اتنی بہت سخت ہو چُکی تھیں میرے دونوں سخت ابھاروں کے بیچ میں آیا میں نے اپنے دونوں ابھاروں کو آپس میں دبا دیا ڈامبھا خود آگے پیچھے ھونے لگا اور جھٹکے اتنے زور کے تھے کے ڈامبھے کا سر میرے ابھاروں کے بیچ سے نکل کر میرے منہ اُتر جاتا میں مستی کے عالم میں ڈامبھے کی لذت میں تھی
+‎ڈامبھا میرے جسم پر رینگتا ھوا میری پُوندی کے طرف جا رہا تھا 
+‎
+‎میں نے اپنی ٹانگیں پھیلا دیں اور اپنی گیلی پوندی کو اس کے سامنے پیش کر دیا۔ میری پوندی سے نکلنے والی رطوبت سے بیڈ کی چادر گیلی ھو رھی تھی۔
+‎
+‎میں نے ایک تپش بھری سانس لی اور اس تپتے ہوئے، بنا جسم کے اس جاندار ڈامبھے کو اپنے ہاتھوں سے پکڑ کر اپنی پوندی کے دہانے پر رکھا۔ جیسے ہی اس کا گرم سر میری گیلی پوندی کے دہانے کو چھوا، میرے منہ سے ایک تپش بھری آہ نکلی
+‎ڈامبھا پوندی کے ہونٹوں میں اپنا سر رگڑنے لگا اور دھیرے دھیرے پوندی کے اندر سمانے لگا اور مکمل سمانے کے بعد جو اندر باہر کا کھیل چلا من تھا بس یہ کھیل کبھی نہ رُکے بہت دیر بعد 
+‎ڈامبھا میرے پوندی سے نکل کر رینگتا ھوا میرے پاس آیا میں پیار کرنے لگی میں مستی میں 
+‎
+‎ڈامبھا چوستی ھوئی گھوڑی بن گئی ڈامبھا اپنی تپش سے اپنے سر سے میری کمر کو رینگتا ھوا مجھے مست کرتا لذت دیتا میری ڈھام تک آیا میری پوندی کے گیلے ھونٹوں میں ڈامبھا تیز تیز جھٹکے سے حرکت کرنے لگا میری تپش بھری  آوازیں تھی
+‎مجھے آج تک اتنا مزہ کسی مرد سے نہیں ملا تھا اس ڈامبھے کی ایسی بات تھی جو کسی انسان کے ڈامبھے میں نہیں تھی
+‎بنی روبی کی باتیں سن کر خود اپنی تپش میں آگیا اور روبی کو اپنے روم میں لایا جی بھر کے بنی نے روبی کو پیار کیا 
+‎روبی کے ہونٹوں پر اس ڈامبھے کی تعریف تھی بس پھر روبی چلی گئی بنی بھی بہت جنسی تھا اور بنی کو ملن کو دیکھنے کی بہت طلب ھوئی پھر ایک رات 
+‎بنی نے بہت سی بوکینگ کینسل کر دی اور تیار ھونے لگا سارے جسم کے بال صاف کرائے  بنی ایسا کیوں کر رہا تھا پتا نہیں 
+‎لیکن بنی کے بدن سے تپش نظر آرھی تھی شاید بنی کسی پرانی پیاس میں تھا رات کو ملن روم میں آیا اور بنا کپڑوں کے لیٹ کر کہا اے طاقتور ڈامبھے تم میرے سامنے آؤ دیکھا میں بنا کپڑوں کے ھوں میں 
+‎تمہیں دیکھنا چاہتا ھوں پلز آؤ اور جو تم چاہتے ھو دوں گا بنی تپش میں بور ھونے لگا بہت دیر ھو گئی تھی بنی الٹا لیٹ کر سونے لگ جاتا ھے کچھ ھی دیر بعد بنی اپنے ہیپ میں کچھ محسوس کرتا ھے بنی سمجھ جاتا ھے کہ یہ ڈامبھا ھے
+‎بنی اپنی ڈھام کو اوپر کرتا اور ڈامبھا ڈھام میں اُترنے لگتا ھے بنی نے کہا میں تمہیں چوسنا چاہتا ھوں سر ھی اندر گیا تھا ملن باہر نکل کر کمر سے رینگتا بنی کے سامنے آیا بنی اس کی تپش میں ھی گیا اور مستی میں چوسنے پیار کرنے لگا 
+‎بنی فل مستی تھا ملن پر تیل لگایا اور گھٹنوں کے بل ھو گیا ڈھام اوپر کی
+‎ملن سے کہا جو کرنا ھے کر ملن نے بنی کو لذت دیا پورا اُتر گیا اس کے بعد بنی ساری رات اس کی تپش میں مست رہا 
+‎اس کے بعد بنی ملن سے مزے کرنے لگا
+‎کچھ مہنوں بعد بنی کو کسی کنٹری میں جانا تھا ملن کو کہا تم چلو روز ھم پیار کریں گے اور ملن کو لے کر کنٹری آگیا ملن کو گھر چھوڑ کر کسی میٹنگ سے واپس آیا تو ملن نہیں تھا 
+‎بنی بہت پریشان ھوا اچانک بریکنگ نیوز آئی کے کچھ لوگوں نے ڈامبھا چلتا دیکھا بنی بہت پریشان ھو کر کہا غلطی کی اس کو لا کر ڈھونڈنے سے نہ ملا صبح تو نیوز کا بنڈھار کھل گیا عورتوں کی حالت خراب تھی کچھ دن بعد 
+‎بنی تھک گیا ڈھونڈ کر مگر نہ ملا تپش میں تھا اور کسی خاتون کو بلایا بنی نے خاتون کی فل مستی کی صبح خاتون چلی گئی بنی بنا کپڑوں کے لیٹ گیا 
+‎بنی کو اپنی ڈھام پر ملن کو محسوس کیا دیکھا تو ملن تھا بنی تو مست ھو گیا کہا میں سمجھا اب تم کبھی نہیں ملو گے کچھ دن بعد واپس آئے 
+‎بنی نے ملن سے کہا تم اپنے بارے میں کچھ بتاؤ تم کہاں سے آئے ملن اپنے سر کے ہونٹوں سے بولنے لگا
+‎
+‎ابھی جاری ھے پارٹ 2 کا انتطار کریں
+  </div>
+
+  <!-- خودکار پیراگراف اور تصویر دکھانے والا حصہ -->
+  <div id="story-container"></div>
+
+  <!-- ہمیشہ کھلا اور لائیو کمنٹ باکس -->
+  <div class="comment-section">
+    <div class="comment-heading">💬 لائیو کمنٹس</div>
+    <input type="text" id="user-comment" class="comment-input" placeholder="اپنا تبصرہ یہاں لکھیں...">
+    <br>
+    <button class="comment-submit" onclick="postComment()">کمنٹ پوسٹ کریں</button>
+    <div class="live-comment-list" id="comment-list">
+      <div class="single-comment">دوستو بہت ہی زبردست آغاز ہے، اگلی قسط کا انتظار رھے گا</div>
+    </div>
+  </div>
+<div dir="rtl" style="background:#000000; border:2px solid #ff0066; border-radius:15px; padding:18px; margin-top:35px; text-align:center; box-shadow:0 0 15px rgba(255,0,102,0.35);">
+  <p style="color:gold; text-align:center; font-weight:bold; font-size:18px; margin:0 0 14px 0;">
+    📚 مزید کہانیاں پڑھیں
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:18px;">
+    <a href="https://shano-jaan-ki-jawani.github.io/Urdu-Blog/Tadapti-Hui-Saraswati-Ki-Pyasi-Rooh.html" style="background:#111111; color:#ff99cc; border:1px solid #ff0066; padding:7px 16px; border-radius:22px; text-decoration:none; font-size:14px; font-weight:bold; display:inline-block;">
+      تڑپتی ھوئی سرسوتی کی پیاسی آتما
+    </a>
+  </div>
+
+  <div style="text-align:center; margin-top:10px;">
+    <a href="https://shano-jaan-ki-jawani.github.io/Urdu-Blog/" style="background:gold; color:#000000; padding:10px 28px; border-radius:30px; text-decoration:none; font-weight:bold; font-size:15px; display:inline-block; box-shadow:0 0 10px rgba(255,215,0,0.4);">
+      🏠 ہوم پیج
+    </a>
+  </div>
+</div>
+  <!-- رنگ برنگے لائیو لیبلز -->
+  <div class="labels-box">
+    <a href="index.html" class="label-pill" style="background:#ff007f;">رومانوی کہانیاں</a>
+    <a href="index.html" class="label-pill" style="background:#9b59b6;">خوفناک اور پراسرار</a>
+    <a href="index.html" class="label-pill" style="background:#e67e22;">سسپنس اور تھرلر</a>
+    <a href="index.html" class="label-pill" style="background:#1abc9c;">معاشرتی کہانیاں</a>
+    <a href="index.html" class="label-pill" style="background:#e74c3c;">قسط وار ناول</a>
+    <a href="index.html" class="label-pill" style="background:#3498db;">مکمل کہانیاں</a>
+    <a href="index.html" class="label-pill" style="background:#f39c12;">سبق آموز</a>
+  </div>
+
+  <!-- گولڈ کلر ہوم پیج بٹن -->
+  <div>
+    <a href="index.html" class="home-btn">🏠 ہوم پیج</a>
+  </div>
+</div>
+
+<script>
+  // 1. سیکیورٹی لاک (کاپی، کٹ، رائٹ کلک اور شارٹ کٹ کیز بند)
+  document.addEventListener('copy', function(e) { e.preventDefault(); });
+  document.addEventListener('cut', function(e) { e.preventDefault(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'a' || e.key === 'p')) {
+      e.preventDefault();
+    }
+  });
+
+  // 2. لائک بٹن کاؤنٹر
+  let likes = 80;
+  let liked = false;
+  function addLike() {
+    if (!liked) {
+      likes++;
+      liked = true;
+      document.getElementById('like-count').innerText = likes;
+    }
+  }
+
+  // 3. لائیو کمنٹ سسٹم
+  function postComment() {
+    let input = document.getElementById('user-comment');
+    let text = input.value.trim();
+    if (text !== "") {
+      let div = document.createElement('div');
+      div.className = 'single-comment';
+      div.innerText = text;
+      document.getElementById('comment-list').appendChild(div);
+      input.value = "";
+    }
+  }
+
+  // 4. خودکار پیراگراف (ہر 10 جملوں/لائنوں کا پیراگراف) اور آٹو امیج فلٹر
+  window.onload = function() {
+    let rawText = document.getElementById('raw-story').innerText.trim();
+    let container = document.getElementById('story-container');
+    
+    // split('[IMG:') کے ذریعے تصویروں اور متن کو الگ کرنا
+    let parts = rawText.split('[IMG:');
+    
+    parts.forEach(function(part, index) {
+      let textPart = part;
+      if (index > 0) {
+        let closeBracket = part.indexOf(']');
+        if (closeBracket !== -1) {
+          let imgName = part.substring(0, closeBracket).trim();
+          let imgEl = document.createElement('img');
+          imgEl.src = imgName;
+          imgEl.style.width = '100%';
+          imgEl.style.borderRadius = '10px';
+          imgEl.style.margin = '15px 0';
+          imgEl.style.display = 'block';
+          imgEl.className = 'story-inline-img';
+          container.appendChild(imgEl);
+          textPart = part.substring(closeBracket + 1);
+        }
+      }
+
+      // جملوں کو توڑ کر 10-10 لائنوں/جملوں کے خوبصورت پیراگراف بنانا
+      let cleanText = textPart.trim();
+      if (cleanText.length > 0) {
+        let sentences = cleanText.split(/(?<=[۔\.!\؟\?])\s+/);
+        let chunk = [];
+        for (let i = 0; i < sentences.length; i++) {
+          chunk.push(sentences[i]);
+          if (chunk.length === 10 || i === sentences.length - 1) {
+            let p = document.createElement('p');
+            p.innerText = chunk.join(' ');
+            container.appendChild(p);
+            chunk = [];
+          }
+        }
+      }
+    });
+  };
+</script>
+
+</body>
+<script data-cfasync="false" src="https://bicea.org/14/d2c0f24bfdd5aa6bddd5698bec186a27"></script>
+</html>
