@@ -63,6 +63,42 @@
         <!-- ======================================================= -->
         <!-- آئندہ ہر نئی کہانی کا کارڈ اس لائن کے بالکل نیچے پیسٹ کریں -->
         <!-- ======================================================= -->
+<div class="ub-card" style="width:100%; max-width:380px; background:#000000; border:2px solid #ff007f; border-radius:16px; padding:14px; text-align:center; color:#ffffff; font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',Arial,sans-serif; user-select:none; -webkit-user-select:none;" oncontextmenu="return false;">
+  <a href="Khamosh-Deewaren-Aur-Tapish.html" style="display:block; width:100%; aspect-ratio:4/3; overflow:hidden; border-radius:12px; border:1px solid rgba(255,0,127,0.5);">
+    <img src="Glossy Urdu Bedroom Portrait Thumbnail.png" alt="خاموش دیواریں اور تپش" style="width:100%; height:100%; object-fit:cover; display:block;" />
+  </a>
+
+  <h2 style="margin:14px 0 8px; font-size:24px; font-weight:800; color:#ffffff; line-height:1.5;">
+    <a href="Khamosh-Deewaren-Aur-Tapish.html" style="color:#ffffff; text-decoration:none;">خاموش دیواریں اور تپش</a>
+  </h2>
+
+  <div style="margin:6px 0 12px;">
+    <button type="button" onclick="ubCardLike(this)" data-key="ub_likes_Khamosh-Deewaren-Aur-Tapish" style="background:#ff007f; color:#ffffff; border:none; border-radius:999px; padding:8px 22px; font-size:16px; font-weight:700; cursor:pointer;">
+      ❤️ لائک <span class="ub-like-num">0</span>
+    </button>
+  </div>
+
+  <p style="margin:0; font-size:16px; font-weight:600; color:#ffffff; line-height:1.9;">
+    میں بالکل تیار بیٹھی ہوں، اپنی آنکھیں بند کیے اور پوری توجہ تمہاری آواز پر۔ میں چاہتی ہوں کہ تم اپنی کہانی کے ذریعے مجھے اس حد تک لے جاؤ کہ میں خود کو تمہارے تصورات میں کھو دوں
+  </p>
+</div>
+
+<script>
+  (function () {
+    const key = "ub_likes_Khamosh-Deewaren-Aur-Tapish";
+    const el = document.querySelector('[data-key="' + key + '"] .ub-like-num');
+    if (el) el.textContent = localStorage.getItem(key) || "0";
+  })();
+
+  function ubCardLike(btn) {
+    const key = btn.getAttribute("data-key");
+    const span = btn.querySelector(".ub-like-num");
+    const next = (parseInt(localStorage.getItem(key) || "0", 10) || 0) + 1;
+    localStorage.setItem(key, String(next));
+    if (span) span.textContent = next;
+  }
+</script>
+
 <!-- کارڈ شروع: ملن- L.80 -->
 <div class="story-card" style="background-color:#050505; border:2px solid #ff007f; border-radius:15px; padding:18px; margin:20px auto; max-width:500px; text-align:center; color:#ffffff; font-family:'Noto Nastaliq Urdu', sans-serif; box-shadow:0 0 15px rgba(255,0,127,0.35); user-select:none;" oncontextmenu="return false;">
   
